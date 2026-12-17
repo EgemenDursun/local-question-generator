@@ -95,16 +95,49 @@ It also retries when the model returns broken JSON, repairs LaTeX backslashes th
 
 ## Example
 
-<!-- TODO: paste one real run here, e.g. a case where the verifier caught a wrong answer -->
+A real run with `LLM_PROVIDER=groq` (`openai/gpt-oss-120b`), topic *Conditional Probability*, level *Medium*. The step-by-step solution is shortened here.
 
 ```
+Found 6 reference questions from PDFs on this topic (scores: 4, 5, 5, 5, 5, 7).
+Difficulty will be calibrated against them.
+
+--- Generating (round 1/3) ---
+ -> Highest wording overlap with stored questions: 0.1224
+
 === GENERATED QUESTION ===
-...
+Let X be an exponentially distributed random variable with unknown rate λ>0.
+It is known that P(X>15 | X>5) = 0.2. Using this information, compute the
+conditional probability P(X>7 | X<12).
+
+=== STEP-BY-STEP SOLUTION ===  (shortened)
+1. Memoryless property: P(X>15 | X>5) = P(X>10) = e^(-10λ) = 0.2
+2. Let r = e^(-λ) = 0.2^(1/10)
+3. P(X>7 | X<12) = P(7<X<12) / P(X<12) = (r^7 - r^12) / (1 - r^12)
+
+=== FINAL ANSWER ===
+(0.2^{0.7}-0.2^{1.2})/(1-0.2^{1.2}) \approx 0.2095
+
 === DIFFICULTY CHECK (vs. PDF questions) ===
-...
+Score: 6/10 (Medium) | Target: 4-6/10 -> ON TARGET
+Reason: Slightly harder than the medium references because it requires solving
+for the exponential rate from a given conditional probability first.
+
 === VERIFICATION REPORT ===
-...
+Python code used:
+  lam = -math.log(0.2) / 10
+  num = math.exp(-lam * 7) - math.exp(-lam * 12)
+  den = 1 - math.exp(-lam * 12)
+  ans = num / den
+Valid?              : True
+  Critic verdict    : True
+  Matches Python    : True
+Python result       : 0.20955105527630696
+
+Question verified and saved to the database (id: gen_cd0f478f33c7).
+Model requests this run: 4 (generation: 1, difficulty: 1, verify_code: 1, verify_critic: 1)
 ```
+
+Note that "Matches Python" was decided in code, not by the model: the LaTeX-style final answer was parsed into a number and compared with the Python result.
 
 ---
 
