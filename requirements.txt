@@ -1,0 +1,6 @@
+ollama
+chromadb
+numpy
+openai
+python-dotenv
+pypdf

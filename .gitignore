@@ -1,0 +1,11 @@
+.env
+venv/
+chroma_db/
+__pycache__/
+data/llm_usage.json
+.DS_Store
+.vscode/
+chroma_db*/
+data/pdfs/
+technical_development_report.*
+data/pdfs/
